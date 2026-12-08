@@ -1,0 +1,35 @@
+name: Reporte de Mercado Diario
+
+on:
+  schedule:
+    # Cubre horario de verano EDT (13:05 UTC = 9:05 ET) y estándar EST (14:05 UTC = 9:05 ET) de lunes a viernes.
+    - cron: "5 13 * * 1-5"
+    - cron: "5 14 * * 1-5"
+  workflow_dispatch:
+
+jobs:
+  send-report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install matplotlib
+        run: python -m pip install --upgrade pip matplotlib
+
+      - name: Generate and send daily market report
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          REPORT_TO: ${{ secrets.REPORT_TO }}
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python tools/daily_market_report.py --only-market-window
+          else
+            python tools/daily_market_report.py
+          fi
