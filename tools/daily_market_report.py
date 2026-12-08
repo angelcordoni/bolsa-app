@@ -451,7 +451,7 @@ def generate_report(output_dir: str) -> tuple[str, str, dict[str, str]]:
   <div style="max-width:760px;margin:0 auto;">
     <h2 style="margin:0 0 4px 0;font-size:20px;color:#111827;">{subject}</h2>
     <p style="margin:0 0 18px 0;font-size:13px;color:#4b5563;">
-      {time_ve} Venezuela / {time_ny} ET &middot; enviado antes de la apertura
+      {time_ve} Venezuela / {time_ny} ET &middot; apertura de bolsa
     </p>
 
     <h3 style="margin:0 0 8px 0;font-size:15px;color:#111827;">Cómo viene el mercado</h3>
@@ -517,13 +517,13 @@ def send_gmail(subject: str, html: str, cids: dict[str, str], sender: str, app_p
         server.sendmail(sender, [recipient], msg.as_string())
 
 
-def in_market_preopen_window() -> bool:
-    """Valida que en Nueva York sea día hábil y falten ~15-45 min para la apertura (08:45 - 09:28 ET)."""
+def in_market_open_window() -> bool:
+    """Valida que en Nueva York sea día hábil y esté en la ventana de apertura (09:25 - 10:15 ET)."""
     now_ny = dt.datetime.now(TZ_NY)
     if now_ny.weekday() >= 5:
         return False
     hhmm = now_ny.hour * 60 + now_ny.minute
-    return (8 * 60 + 45) <= hhmm <= (9 * 60 + 28)
+    return (9 * 60 + 25) <= hhmm <= (10 * 60 + 15)
 
 
 def main() -> int:
@@ -533,13 +533,13 @@ def main() -> int:
     parser.add_argument(
         "--only-market-window",
         action="store_true",
-        help="Sale sin error si no está dentro de la ventana 08:45-09:28 ET (para crons EST/EDT).",
+        help="Sale sin error si no está dentro de la ventana 09:25-10:15 ET (para crons EST/EDT).",
     )
     args = parser.parse_args()
 
-    if args.only_market_window and not in_market_preopen_window():
+    if args.only_market_window and not in_market_open_window():
         now_ny = dt.datetime.now(TZ_NY)
-        print(f"Fuera de ventana pre-apertura ({now_ny.strftime('%Y-%m-%d %H:%M %Z')}). Se omite ejecución.")
+        print(f"Fuera de ventana de apertura ({now_ny.strftime('%Y-%m-%d %H:%M %Z')}). Se omite ejecución.")
         return 0
 
     if args.dry_run:

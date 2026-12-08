@@ -2,9 +2,9 @@ name: Reporte de Mercado Diario
 
 on:
   schedule:
-    # Cubre horario de verano EDT (13:05 UTC = 9:05 ET) y estándar EST (14:05 UTC = 9:05 ET) de lunes a viernes.
-    - cron: "5 13 * * 1-5"
-    - cron: "5 14 * * 1-5"
+    # Cubre apertura NYSE (9:30 a.m. ET) en horario de verano EDT (13:30 UTC) y estándar EST (14:30 UTC) de lunes a viernes.
+    - cron: "30 13 * * 1-5"
+    - cron: "30 14 * * 1-5"
   workflow_dispatch:
 
 jobs:
