@@ -559,7 +559,7 @@ def main() -> int:
 
     sender = os.environ.get("GMAIL_USER", "").strip()
     app_password = os.environ.get("GMAIL_APP_PASSWORD", "").strip()
-    recipient = os.environ.get("REPORT_TO", sender or "angelcordoni@gmail.com").strip()
+    recipient = os.environ.get("REPORT_TO", "").strip() or sender or "angelcordoni@gmail.com"
 
     if not sender or not app_password:
         print("Faltan variables GMAIL_USER o GMAIL_APP_PASSWORD para enviar el correo.", file=sys.stderr)
