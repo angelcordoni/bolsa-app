@@ -1,10 +1,6 @@
 name: Reporte de Mercado Diario
 
 on:
-  schedule:
-    # Cubre apertura NYSE (9:30 a.m. ET) en horario de verano EDT (13:30 UTC) y estándar EST (14:30 UTC) de lunes a viernes.
-    - cron: "30 13 * * 1-5"
-    - cron: "30 14 * * 1-5"
   workflow_dispatch:
 
 jobs:
@@ -27,9 +23,4 @@ jobs:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           REPORT_TO: ${{ secrets.REPORT_TO }}
-        run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            python tools/daily_market_report.py --only-market-window
-          else
-            python tools/daily_market_report.py
-          fi
+        run: python tools/daily_market_report.py

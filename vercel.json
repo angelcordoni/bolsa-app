@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/trigger-report",
+      "schedule": "30 14 * * 1-5"
+    }
+  ]
+}
